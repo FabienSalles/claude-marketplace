@@ -77,7 +77,6 @@ for (const { name, file, marker, skills } of families) {
   test(`the ${name} rule is written once, in shared/${file}`, () => {
     assert.match(readFileSync(join(root, 'shared', file), 'utf8'), marker);
     for (const skill of readdirSync(join(root, 'skills'))) {
-      if (skill === 'grill-adversarial') continue;
       const text = readFileSync(join(root, 'skills', skill, 'SKILL.md'), 'utf8');
       assert.doesNotMatch(text, marker, skill);
       if (skills.includes(skill)) assert.match(text, new RegExp(`<root>/shared/${file.replace('.', '\\.')}`), skill);

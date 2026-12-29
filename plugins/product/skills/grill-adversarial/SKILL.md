@@ -1,26 +1,7 @@
 ---
 name: grill-adversarial
-description: Opt-in adversarial plan-challenging pass for the goal workflow (invoked by /goal:spec when functional gaps are suspected, or on explicit request). Composes the Pocock grill skills (grill-me, grill-with-docs) and goes much further, hunting the functional and technical holes that survive a normal grill — broken invariants and broken execution schemas — BEFORE the iterations are frozen, so the plan is coherent and executable exactly as specified. Highest value on a COMPLEX BEHAVIOUR, and equally on a SIMPLE CHANGE LANDING IN A DENSE ZONE — many invariants, many paths, many things to keep in sync — which is the case most often waved through, since a one-liner invites nobody to re-enumerate anything. ACTIVATE for 'grill adversarial', 'grille adversariale', 'challenge the plan', 'trous fonctionnels', 'incohérences', 'invariants', 'state machine', 'interaction coherence', 'front interactions', 'edge transitions', 'zone complexe', 'effets de bord'.
+description: "Opt-in adversarial pass that hunts the functional holes surviving a normal grill — broken invariants and broken execution schemas — in a plan, a spec or a user story, before anything is frozen or estimated. Composes the Pocock grill skills (grill-me, grill-with-docs) and generates the branches nobody raised. Highest value on a COMPLEX BEHAVIOUR, and equally on a SIMPLE CHANGE LANDING IN A DENSE ZONE (many invariants, paths, things to keep in sync), the case most often waved through. Called by goal:spec and product:story-challenge, or on explicit request. ACTIVATE for 'grill adversarial', 'grille adversariale', 'challenge the plan', 'trous fonctionnels', 'incohérences', 'invariants', 'state machine', 'interaction coherence', 'front interactions', 'edge transitions', 'zone complexe', 'effets de bord'. DO NOT use for: a single decision to settle (see pocock:grill-me), the full refinement comment on a ticket (see product:story-challenge)."
 ---
-
-## Host
-
-`<root>` is Claude Code's substituted `${CLAUDE_PLUGIN_ROOT}`. A host that leaves it literal
-(Copilot CLI) reads `<root>` as two levels above `Base directory for this skill:`.
-A host that injects no base-directory line and reads `SKILL.md` itself (Codex CLI) takes `<root>` as two levels
-above that file's directory.
-`$ARGUMENTS` left literal is the text typed after the command (empty when none).
-Use `<root>` wherever a command below says `${CLAUDE_PLUGIN_ROOT}`.
-
-When `<root>/src/artifacts.ts` or a shared file this skill names is missing, print
-`cannot locate the goal plugin scripts`, the host, and the install commands, run nothing and write nothing:
-`copilot plugin marketplace add <repository>` then
-`copilot plugin install goal@fabien-claude-marketplace` under Copilot,
-`codex plugin marketplace add <repository>` then
-`codex plugin add goal@fabien-claude-marketplace` under Codex,
-`/plugin install goal@fabien-claude-marketplace` under Claude Code.
-
-Then read `<root>/shared/host.md`.
 
 # Adversarial grill — challenge the plan until no functional hole is left
 
@@ -29,7 +10,7 @@ the branches nobody raised. It exists because interface incoherence and usage
 incoherence come from **unmodelled invariants and unenumerated transitions**, not
 from missing business rules — and those are invisible to a Socratic grill.
 
-Take the **whole plan** and the domain docs. Nothing is out of bounds — including
+Take the **whole plan, spec or story** and the domain docs. Nothing is out of bounds — including
 what was never defined, never discussed, and never questioned.
 
 ## When to run / when to skip
@@ -132,8 +113,8 @@ Each surfaced hole becomes a business rule / invariant with:
 - a **sequence test**: drive the series of actions, assert the invariant holds
   **throughout** — never a mere presence assertion ("a button exists").
 
-### 6. Update the plan in place
-Add / refresh in the spec:
+### 6. Write the result where the caller needs it
+**In a spec or a plan** (`goal:spec`, `goal:plan`), add / refresh:
 ```markdown
 ## States, invariants & transitions
 - **States:** S1…Sk
@@ -144,6 +125,10 @@ Fold the new rules into **Business rules** (each → a sequence test in the DoD)
 assign them to iterations or mark them **transverse**. **Nothing is frozen** until
 every cell is resolved and every invariant has an owner + a test.
 
+**On a ticket** (`product:story-challenge`), nothing is written in place: every
+unresolved cell and every invariant without an owner becomes a question with a
+proposed answer, tied to the rule it concerns. The PO resolves it in the ticket.
+
 ## Termination
 Stop when every state is named, every invariant is written and owned, and a full pass over
 the `(state, action)` matrix surfaces no new hole. Completeness is the target, not a fixed
@@ -152,7 +137,8 @@ remaining cells are exercised at the DoD instead of hand-enumerated here. If a c
 human decision, **ASK** — never guess an invariant into place.
 
 ## Output
-A challenged, updated plan the developer confirms — coherent and executable exactly
-as specified, ready for `/goal:plan` to decompose (or refined in place if already
-decomposed). Summarize: states found, invariants added, holes surfaced, and which
-plan cells changed.
+A challenged plan or story — coherent and executable exactly as specified. In the goal
+workflow, the developer confirms the updated spec before `/goal:plan` decomposes it (or
+refines it in place if already decomposed); on a ticket, the holes go to
+`product:story-challenge` as questions. Summarize: states found, invariants added, holes
+surfaced, and which rules or plan cells changed.

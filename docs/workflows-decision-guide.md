@@ -16,7 +16,7 @@ This marketplace ships several planning and delivery workflows whose scopes over
 |---|---|
 | **`grill-me`** | A one-off decision (library choice, hook design, the shape of a refactor). Claude grills you one question at a time with a recommendation per branch. |
 | **`grill-with-docs`** | Same, on a DDD project with a `CONTEXT.md` / `docs/adr/` to keep current. |
-| **`goal:grill-adversarial`** | A **front / interactive** feature with many states: enumerates the `(state × action)` space and invariants before iterations freeze. Runs inside `goal:spec`, or standalone. |
+| **`product:grill-adversarial`** | A **front / interactive** feature with many states: enumerates the `(state × action)` space and invariants before iterations freeze. Runs inside `goal:spec`, or standalone. |
 | **`zoom-out`** | You don't know the area of code: get a map of the relevant modules and callers. |
 | **`/research`** | Gather objective facts before deciding, kept separate from implementation. |
 
@@ -52,4 +52,4 @@ A bug?                                              → systematic-debugging (au
 - **`goal` subsumes `/spec-first-dev`'s grilling.** `goal:spec` + `goal:plan`'s Session-1 phases (understand → grill → specify) do the same spec-building work, then add autonomous execution. Use `/spec-first-dev` **only** when you want that conversation without `goal`'s branch / iteration / log machinery.
 - **`/feature-tdd-dev` is the build phase without the grilling.** If the spec is clear, skip straight to it.
 - **Non-feature tasks** (a migration, a large mechanical refactor, a tooling change) split by weight: `crispi-planning` when you want a **persisted, phased** plan carried across sessions; Claude Code's **native plan mode** for quick in-session planning. Neither is for feature work: that's `goal` / `/spec-first-dev`.
-- **The grill family is layered:** `grill-me` for a single decision, `grill-with-docs` when domain docs exist, `goal:grill-adversarial` for a stateful feature's full interaction space.
+- **The grill family is layered:** `grill-me` for a single decision, `grill-with-docs` when domain docs exist, `product:grill-adversarial` for a stateful feature's full interaction space.
