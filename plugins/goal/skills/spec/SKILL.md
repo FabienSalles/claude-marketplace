@@ -203,7 +203,7 @@ silently dropped.
 The baseline grill resolves the branches that get **raised**. It does not
 enumerate the interaction state space — so broken invariants and broken
 execution schemas (interface/usage incoherence) slip through and surface later
-as rework. The `goal:grill-adversarial` skill closes that gap, and this is the
+as rework. The `product:grill-adversarial` skill closes that gap, and this is the
 one place it runs: before anything downstream freezes. It is heavy — so it is
 **opt-in**.
 
@@ -221,7 +221,7 @@ Ask the developer with `AskUserQuestion`:
 
 Recommend **yes** whenever the feature is **front / interactive**, state lives
 client-side, or Phase 1 flagged functional gaps. If yes → load
-**`goal:grill-adversarial`** and run it to termination; its states, invariants
+**`product:grill-adversarial`** and run it to termination; its states, invariants
 and transition matrix land in the contract below. Either way, record the
 outcome on the contract's `Adversarial grill:` line (`ran` / `skipped — <why>`),
 so `/goal:plan` and any later reader know whether the state space was

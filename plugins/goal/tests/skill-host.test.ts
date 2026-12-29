@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 
 const plugin = resolve(import.meta.dirname, '..');
-const names = ['spec', 'plan', 'next', 'tickets', 'supervise', 'grill-adversarial'];
+const names = ['spec', 'plan', 'next', 'tickets', 'supervise'];
 const read = (path: string): string => readFileSync(resolve(plugin, path), 'utf8');
 const skill = (name: string): string => read(`skills/${name}/SKILL.md`);
 const hostBlock = (source: string): string => /^## Host\n[\s\S]*?(?=\n## |\n# )/m.exec(source)?.[0] ?? '';
@@ -19,15 +19,12 @@ test('every goal skill carries the same Host block', () => {
   }
 });
 
-test('the Host block sits right after Portability, or after the frontmatter', () => {
+test('the Host block sits right after Portability', () => {
   for (const name of names) {
     const source = skill(name);
     const headings = [...source.matchAll(/^## (.+)$/gm)].map((match) => match[1]);
-    const expected = name === 'grill-adversarial' ? 0 : 1;
-    assert.equal(headings[expected], 'Host', `${name} Host is not heading ${expected}`);
-    if (name !== 'grill-adversarial') {
-      assert.match(headings[0] ?? '',/^(Portability|Outside Claude Code)$/);
-    }
+    assert.equal(headings[1], 'Host', `${name} Host is not heading 1`);
+    assert.match(headings[0] ?? '',/^(Portability|Outside Claude Code)$/);
   }
 });
 

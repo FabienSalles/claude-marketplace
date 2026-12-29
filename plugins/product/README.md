@@ -3,13 +3,17 @@
 **Product delivery discipline**: how a functional spec becomes a sequence of thin
 slices, and how each slice reaches production without waiting for the others.
 
-Three skills:
+Seven skills:
 
 | Skill | Answers | Read it when |
 |---|---|---|
 | [`vertical-slice`](skills/vertical-slice/SKILL.md) | *What goes in each iteration?* | you are about to write a list of iterations |
 | [`delivery`](skills/delivery/SKILL.md) | *How does this iteration ship while the rest is unfinished?* | an iteration touches behaviour that already exists |
 | [`story-writing`](skills/story-writing/SKILL.md) | *How does it read, for the PO and for the developer?* | you write or rewrite a story, an epic or an analysis |
+| [`grill-adversarial`](skills/grill-adversarial/SKILL.md) | *Which states, invariants and transitions did nobody enumerate?* | a plan, a spec or a story lands in a dense zone, before anything is frozen |
+| [`story-challenge`](skills/story-challenge/SKILL.md) | *What does the ticket not say yet?* | a story reaches refinement and the team must not discover its holes during development |
+| [`story-iterations`](skills/story-iterations/SKILL.md) | *Too big? Which pieces, in which launch order?* | a refined story needs its split or its sub-tasks in the tracker |
+| [`review-followup`](skills/review-followup/SKILL.md) | *Where does each finding left out of a merged change go?* | a change merges with review findings still open and they must reach the backlog |
 
 They are deliberately separate and mutually referential: a slice you cannot ship is not a
 slice, and a delivery strategy with nothing to deliver is theatre.
@@ -66,9 +70,45 @@ Works at coarse grain (epic, deferred subject) without splitting, and reuses the
 conjunction and acceptance-criteria rules of `vertical-slice` to keep rules and criteria
 one-to-one. Template: [`references/template.md`](skills/story-writing/references/template.md).
 
+## grill-adversarial
+
+Generates the branches a normal grill never raises: names the states, extracts the
+invariants with their owner, walks the `(state × action)` matrix as a hostile user, and
+turns every hole into a testable rule. Runs inside `goal:spec` (it writes into the
+functional contract) or `story-challenge` (its holes become questions in the ticket).
+
+## story-challenge
+
+Reads a ticket **and its comments**, walks a catalogue of twelve families of functional
+holes (scope boundary, partial data, data that existed before, other writers such as an
+import, rules between fields, feedback, criteria the story cannot prove alone, internal
+coherence…), runs `grill-adversarial` on dense zones, and posts **one comment**:
+numbered questions, each tied to a rule, with a proposed answer and a severity. Functional
+only: no technical solution reaches the PO. Catalogue:
+[`references/gap-catalogue.md`](skills/story-challenge/references/gap-catalogue.md).
+
+## story-iterations
+
+Applies `vertical-slice` and `delivery` at the **ticket** level: a size verdict from
+signals, then either a vertical split into stories or ordered sub-tasks (per layer allowed,
+provided every merge stays deployable), each with its delivery strategy (additive, flag,
+named BC break), and a launch order across the story and its neighbours. Activation is a
+release step, cleanup a follow-up ticket, the technical design the developer's. Recurring
+refinement comments and the cut each calls for:
+[`references/patterns.md`](skills/story-iterations/references/patterns.md).
+
+## review-followup
+
+Moves the findings a merged change left open into the backlog, each exactly once: an
+inventory whose tracked, noted and dropped counts add up, the scope of each candidate ticket
+read before routing, every gap re-verified in the code, one subject per ticket, a hub that
+holds the finding → ticket map, and comments that explain today's behaviour before each
+defect, its effect and its fix. Tracker specifics stay in the project's tracker skill.
+
 ## Typical uses
 
 - refining a Jira US in a grooming session
+- challenging a ticket before a PBR, then proposing its sub-tasks and launch order
 - deciding whether a change needs a flag before opening the PR
 - planning a legacy migration you intend to ship weekly rather than at the end
 - arguing, with something better than instinct, that a story *is* splittable

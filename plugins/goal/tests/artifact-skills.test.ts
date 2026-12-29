@@ -178,6 +178,3 @@ test('R4/R5 the shared file carries neither location branch; each skill keeps it
   }
 });
 
-test('R10 grill-adversarial reads no artifact-root file', () => {
-  assert.doesNotMatch(read('skills/grill-adversarial/SKILL.md'), /artifact-root/);
-});

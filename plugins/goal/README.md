@@ -202,7 +202,7 @@ More, including the axes that are entirely empty: [`docs/comparison.md`](docs/co
 | `plan-guard.ts` | `src/` | Hashes every `gateN=`/`dodN=` line, plus whether each iteration's `test_files` is empty, so a supervised repair can prove it disarmed nothing. Nothing under `src/` calls it; only `/goal:supervise`'s prose asks a model to. **Never run** |
 | `goal-run-implementer` · `goal-run-lens` · `goal-run-auditor` | `agents/` | Spawned by the runner: one implementer per slice, then an advisory lens and an auditor at close |
 | `goal-run-reviewer` · `goal-session-auditor` | `agents/` | Post-publication review and transcript audit. **Never fired** |
-| [`grill-adversarial`](skills/grill-adversarial/SKILL.md) | `skills/` | Opt-in, loaded during `/goal:spec`'s grill |
+| [`product:grill-adversarial`](../product/skills/grill-adversarial/SKILL.md) | *(plugin `product`)* | Opt-in, loaded during `/goal:spec`'s grill |
 | [`product:vertical-slice`](../product/skills/vertical-slice/SKILL.md) · [`product:delivery`](../product/skills/delivery/SKILL.md) | *(plugin `product`)* | Loaded by `/goal:plan` to split the work and give each slice a shipping strategy |
 | `tests/run.sh` | `tests/` | Runs every `tests/*.test.ts` file. Wraps `node --test` and additionally refuses a zero-pass run, an undeclared skip, and a missing summary (a bare `node --test` exits 0 on a glob matching nothing) |
 | `tests/support/frozen.ts` · `tests/support/budget.ts` | `tests/support/` | `node tests/support/frozen.ts` checks that every test name in `tests/frozen-names.txt` (the names the 28 frozen files declared on `aef0e8d`) is declared exactly once across `tests/*.test.ts` and never skipped or todo'd, and names each one lost, renamed, skipped or duplicated. `node tests/support/budget.ts [--runs N] [--wall S] [--file S] [--test S] [--only <file>]` runs `run.sh` N times (default 3), refuses any run that is not green, and reports the median wall, the slowest file and the slowest test, failing on every one over its ceiling in seconds. CI runs it through `node scripts/verify.ts goal-gate` (`npm run verify` locally), whose ceiling lives in `scripts/verify/checks.ts` and applies on CI only (see `docs/open-questions.md` §8). A file's time is the sum of its tests' times, so process start-up is not in it |
@@ -306,7 +306,7 @@ Manual mode needs Claude Code's `/goal`: hosted in Copilot or Codex, `/goal:plan
 
 ### Codex hosts the goal sessions
 
-`/goal:tickets`, `/goal:spec`, `/goal:plan` (`commit+pr`), `/goal:next` and `/goal:grill-adversarial` run from a Codex CLI session. Install the plugin from the same source Claude Code reads:
+`/goal:tickets`, `/goal:spec`, `/goal:plan` (`commit+pr`) and `/goal:next` run from a Codex CLI session. Install the plugin from the same source Claude Code reads:
 
 ```bash
 codex plugin marketplace add FabienSalles/claude-marketplace
